@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TITLE — SUBTITLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F9FB;
+  --paper-solid:#FFFFFF;
+  --ink:#101820;
+  --ink-soft:#394855;
+  --ink-faint:#4E5E6B;
+  --grid:#CBD6DF;
+  --decade:#A3B4C2;
+  --rule:#B9C6D1;
+
+  /* semantic voices — delete if unused; if used, keep the key card in sync */
+  --said:#12508F;
+  --found:#0E6B57;
+  --extrap:#8B2F6A;
+  --caution:#8A6512;
+
+  --display:"IBM Plex Sans Condensed","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+body{margin:0;background-color:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+
+/* uniform graph-paper backdrop — even spacing only, never density gradients */
+.paper-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;
+  background-image:
+    repeating-linear-gradient(to bottom, var(--decade) 0 1px, transparent 1px 120px),
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 24px)}
+
+.shell{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 28px 120px}
+
+/* ---------- masthead ---------- */
+.masthead{padding:70px 0 38px;border-bottom:1.5px solid var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 26px}
+.masthead h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,7vw,72px);
+  line-height:.96;letter-spacing:-.022em;margin:0;text-transform:uppercase}
+.masthead h1 em{font-style:normal;display:block;color:var(--ink-faint)}
+.subline{font-family:var(--display);font-weight:500;font-size:clamp(16px,2.2vw,21px);
+  letter-spacing:.01em;color:var(--ink-soft);max-width:58ch;margin:22px 0 0}
+.stamp{display:inline-block;margin:24px 0 0;font-family:var(--mono);font-size:11.5px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--found);
+  border:1.5px solid var(--found);padding:5px 11px}
+
+/* ---------- white card — the standard content module ---------- */
+.card{margin:34px 0 0;padding:22px;background:rgba(255,255,255,.85);border:1px solid var(--rule)}
+.card-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-faint);margin:0 0 14px;font-weight:600}
+.card .subblock{padding:16px 18px;background:var(--paper);border:1px solid var(--rule);margin-top:18px}
+
+/* ---------- prose ---------- */
+section{margin-top:56px}
+h2.sec{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.4vw,34px);
+  letter-spacing:-.01em;margin:0 0 16px;text-transform:uppercase}
+p{max-width:72ch}
+.caption{font-family:var(--mono);font-size:11.5px;line-height:1.68;color:var(--ink-faint);
+  margin:14px 0 0;max-width:78ch}
+
+/* ---------- charts ---------- */
+.figure svg{width:100%;height:auto;display:block;overflow:visible}
+
+footer{margin-top:76px;border-top:1.5px solid var(--ink);padding-top:22px;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);line-height:1.8;max-width:78ch}
+a{color:var(--said)}
+:focus-visible{outline:2px solid var(--extrap);outline-offset:3px}
+
+@media (max-width:860px){
+  .shell{padding:0 20px 80px}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="paper-grid" aria-hidden="true"></div>
+<div class="shell">
+
+<header class="masthead">
+  <p class="eyebrow">EYEBROW · KICKER</p>
+  <h1>Main<br>Title<em>Subtitle line</em></h1>
+  <p class="subline">One-sentence description of what this page is.</p>
+  <p class="stamp">Last updated · DD Month YYYY</p>
+</header>
+
+<section>
+  <h2 class="sec">First section</h2>
+  <p>Body prose. Keep line length under ~72ch. Define every acronym at first use.</p>
+
+  <!-- chart module: the WHOLE module (title, legend, plot, caption) on one card -->
+  <div class="card figure">
+    <h3 class="card-title">Chart title as a label</h3>
+    <svg id="example-chart" viewBox="0 0 900 300" role="img"
+         aria-label="Describe what the chart shows, in a full sentence."></svg>
+    <p class="caption">Caption explaining how to read the chart, in mono, muted but ≥4.5:1 contrast.</p>
+  </div>
+</section>
+
+<footer>
+  <b>Provenance.</b> Where the content came from, when it was checked, and what the reader should not assume.
+</footer>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg";
+  /* keep in sync with the CSS tokens above — SVG attributes need literal hex */
+  var C={said:"#12508F",found:"#0E6B57",extrap:"#8B2F6A",ink:"#101820",
+         soft:"#394855",faint:"#4E5E6B",grid:"#CBD6DF",decade:"#A3B4C2",caution:"#8A6512"};
+  var MONO='"IBM Plex Mono",monospace';
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a){e.setAttribute(k,a[k]);}return e;}
+  function txt(x,y,s,o){o=o||{};
+    var t=el("text",{x:x,y:y,fill:o.fill||C.soft,"font-family":o.ff||MONO,"font-size":o.fs||11,
+      "text-anchor":o.anchor||"start","font-weight":o.fw||400});
+    t.textContent=s;return t;}
+
+  var svg=document.getElementById("example-chart");
+  if(svg){
+    svg.appendChild(el("line",{x1:40,x2:860,y1:260,y2:260,stroke:C.ink,"stroke-width":1.4}));
+    svg.appendChild(txt(40,285,"Replace this IIFE with real chart code — solid = measured, dashed = projected.",{fill:C.faint,fs:11}));
+  }
+})();
+</script>
+</body>
+</html>
